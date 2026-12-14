@@ -2840,6 +2840,127 @@ body.touch .no-touch{display:none!important;}
             linear-gradient(135deg,transparent 44%,currentColor 45% 55%,transparent 56%);
 }
 
+/* Free Flight: the tools button used to occupy the same corner as the
+   desktop pilot controls, and on touch could only be found through Pause. */
+#app.sandbox-flight #sandbox-tools:not([hidden]){
+ display:flex;align-items:center;justify-content:center;top:max(8px,env(safe-area-inset-top));
+ left:max(12px,env(safe-area-inset-left));right:auto;min-width:80px;min-height:44px;
+ padding:5px 10px;font-size:13px;text-shadow:0 1px 3px #061423;
+ background:linear-gradient(105deg,#071b2cce,#10213778);
+ border:1px solid #cce3f638;border-radius:12px;backdrop-filter:blur(4px);
+}
+#app.sandbox-flight #sandbox-tools:is(:focus-visible,:hover){outline:2px solid #f4d185;outline-offset:2px;}
+body.touch #app.sandbox-flight #tactical-map{top:calc(max(8px,env(safe-area-inset-top)) + 50px);bottom:auto;}
+@media(max-width:950px),(max-height:540px){
+ body:not(.touch) #app.sandbox-flight #desktop-input{
+  right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));gap:2px;
+  max-width:calc(100% - 114px - env(safe-area-inset-left) - env(safe-area-inset-right));
+  min-height:44px;align-items:center;
+ }
+ body:not(.touch) #app.sandbox-flight #desktop-input button{
+  padding:4px 7px;min-height:36px;background:#0818276e!important;
+  font-size:11px;border-radius:9px;white-space:nowrap;
+ }
+ body:not(.touch) #app.sandbox-flight #desktop-input button:is(:hover,:focus-visible,[aria-pressed=true]){background:#0b2138e6!important;color:#ffdc91!important;}
+ body:not(.touch) #app.sandbox-flight #engine-state{padding:3px 5px;background:#0818276e;border-radius:8px;line-height:25px;}
+}
+@media(max-width:610px){
+ body:not(.touch) #app.sandbox-flight #desktop-input button{font-size:10px;padding-inline:5px;}
+}
+
+html:lang(en) #app button[data-act=back]>span.en{display:none;}
+
+/* Compact campaign: keep radio captions below the aircraft and put pilot
+   controls in a separate upper lane. A short desktop window is not a touch
+   device: its keyboard hints, gauges and accessible buttons must stay usable. */
+@media (min-width:540px) and (max-width:1100px), (min-width:540px) and (max-height:610px){
+ body:not(.touch) #app:not(.sandbox-flight):not(.sortie-home){
+  --sf-edge:clamp(10px,1.6vw,20px);
+  --sf-gauge:clamp(72px,12vw,142px);
+  --sf-left:clamp(110px,18vw,184px);
+  --sf-right:clamp(155px,21vw,218px);
+ }
+ body:not(.touch) #app:not(.sandbox-flight) .hud-tl{left:var(--sf-edge);top:12px;gap:4px;}
+ body:not(.touch) #app:not(.sandbox-flight) .hud-tr{right:var(--sf-edge);top:10px;}
+ body:not(.touch) #app:not(.sandbox-flight) .hud-br{right:var(--sf-edge);top:94px;bottom:auto;}
+ body:not(.touch) #app .hud-tl .g-label{font-size:9px;width:56px;letter-spacing:.05em;}
+ body:not(.touch) #app .hud-tl .g-row{gap:5px;}
+ body:not(.touch) #app:not(.sandbox-flight) .hud-tl .g-bar{max-width:var(--sf-gauge);height:5px;}
+ body:not(.touch) #app .hud-tl .gold-rings,body:not(.touch) #app .hud-tl .lives{margin-left:61px;}
+ body:not(.touch) #app:not(.sandbox-flight) #desktop-input{
+  top:8px;left:calc(var(--sf-edge) + var(--sf-gauge) + 72px);right:84px;
+  justify-content:center;align-items:center;gap:2px;max-width:none;flex-wrap:nowrap;
+ }
+ body:not(.touch) #app:not(.sandbox-flight) #desktop-input button,
+ body:not(.touch) #app:not(.sandbox-flight) #engine-state{
+  flex:none;padding:3px 7px;min-height:34px;white-space:nowrap;
+  font-size:11px;line-height:1.4;border-radius:8px;
+  background:#06182e85!important;text-shadow:0 1px 3px #020918;
+ }
+ body:not(.touch) #app:not(.sandbox-flight) #engine-state{display:grid;place-items:center;font-size:10px;}
+ body:not(.touch) #app:not(.sandbox-flight) #desktop-input button:is(:hover,:focus-visible,[aria-pressed=true]){background:#0b2138ea!important;color:#ffdc91!important;}
+ body:not(.touch) #app:not(.sandbox-flight) #flight-navigation{top:48px!important;width:clamp(340px,57vw,510px)!important;}
+ body:not(.touch) #app:not(.sandbox-flight):has(#boss.on) #boss{top:48px;width:min(48vw,400px);}
+ body:not(.touch) #app:not(.sandbox-flight):has(#boss.on) #flight-navigation{top:86px!important;}
+ body:not(.touch) #app:not(.sandbox-flight) #tactical-map{
+  width:calc(var(--sf-left) - var(--sf-edge) - 6px);height:auto;bottom:9px;left:var(--sf-edge);
+ }
+ body:not(.touch) #app:not(.sandbox-flight) #air-data{bottom:12px;right:var(--sf-edge);gap:9px;}
+ body:not(.touch) #app:not(.sandbox-flight) #air-data>div{min-width:clamp(56px,8vw,85px);padding-left:6px;}
+ body:not(.touch) #app:not(.sandbox-flight) #air-data strong{font-size:clamp(20px,3vw,28px);}
+ body:not(.touch) #app:not(.sandbox-flight) #air-data small{font-size:10px;letter-spacing:.04em;}
+ body:not(.touch) #app:not(.sandbox-flight) #air-data small span{font-size:8px;}
+ body:not(.touch) #app:not(.sandbox-flight) #air-data .air-clearance{font-size:9px;}
+ body:not(.touch) #app:not(.sandbox-flight) #air-data .air-clearance em{display:none;}
+ body:not(.touch) #app:not(.sandbox-flight):not(.sortie-home) #radio{
+  left:var(--sf-left);right:var(--sf-right);bottom:max(10px,env(safe-area-inset-bottom));top:auto;
+  margin-inline:auto;width:auto;max-width:580px;align-items:center;gap:8px;padding:6px 10px;
+  border-radius:12px;background:linear-gradient(100deg,#041323cc,#051325a8 83%,#05132578);
+  text-shadow:0 1px 3px #020713;
+ }
+ body:not(.touch) #app:not(.sandbox-flight):not(.sortie-home) #radio .r-face{width:38px;height:42px;}
+ body:not(.touch) #app:not(.sandbox-flight):not(.sortie-home) #radio .r-name{font-size:10px;margin-bottom:2px;letter-spacing:.04em;}
+ body:not(.touch) #app:not(.sandbox-flight):not(.sortie-home) #radio .r-text{
+  font-size:clamp(12px,1.64vw,15px);font-weight:500;line-height:1.44;min-height:0;text-wrap:pretty;
+ }
+ body:not(.touch) #app:not(.sandbox-flight) #pilot-fact{bottom:106px;width:min(480px,58vw);}
+}
+@media (min-width:540px) and (max-width:740px){
+ body:not(.touch) #app:not(.sandbox-flight) #desktop-input button{font-size:10px;padding-inline:4px;}
+ body:not(.touch) #app:not(.sandbox-flight) #desktop-input #engine-state{
+  position:absolute;left:calc(0px - var(--sf-gauge) - 72px);top:40px;min-height:21px;min-width:51px;padding:2px;
+ }
+ body:not(.touch) #app:not(.sandbox-flight) #flight-navigation{top:46px!important;width:62vw!important;}
+ body:not(.touch) #app:not(.sandbox-flight):not(.sortie-home) #radio{gap:6px;padding:5px 7px;}
+ body:not(.touch) #app:not(.sandbox-flight):not(.sortie-home) #radio .r-face{width:28px;height:32px;}
+}
+
+/* Native text wraps at Thai word boundaries, including zoomed subtitles. */
+#condition-visuals{
+ position:fixed;z-index:7;pointer-events:none;left:50%;transform:translateX(-50%);top:112px;
+ width:min(620px,80vw);font:500 12px/1.45 "LINE Seed Sans TH",sans-serif;
+ color:#e8f2f2;text-shadow:0 1px 3px #06121d,0 0 8px #06121d;
+ text-align:center;overflow-wrap:anywhere;text-wrap:pretty;
+}
+#condition-visuals[hidden]{display:none;}
+#condition-visuals strong{display:block;font-size:13px;font-weight:700;color:var(--sf-health,#f4ce95);}
+#app.menu-overlay #condition-visuals,#app.in-story #condition-visuals{visibility:hidden;}
+@media(max-width:1100px){
+ #condition-visuals{top:min(232px,55vh);width:min(540px,68vw);}
+}
+@media (min-width:540px) and (max-width:1100px), (min-width:540px) and (max-height:610px){
+ body:not(.touch) #app:not(.sandbox-flight) #condition-visuals{
+  top:100px;left:var(--sf-edge);transform:none;width:clamp(148px,25vw,245px);
+  border-radius:9px;font-size:11px;line-height:1.45;text-align:start;
+  background:linear-gradient(90deg,#041323bb,#04132378);padding:6px 8px;
+ }
+ body:not(.touch) #app:not(.sandbox-flight) #condition-visuals strong{font-size:12px;line-height:1.4;}
+}
+@media (max-height:380px) and (min-width:540px){
+ body:not(.touch) #app:not(.sandbox-flight) #condition-visuals{top:106px;width:clamp(168px,29vw,223px);padding:4px 6px;}
+ body:not(.touch) #app:not(.sandbox-flight) #tactical-map{width:clamp(88px,16vw,116px);}
+}
+
 /* Inject after the original cinematic rules. Each visible scene owns an opaque
    viewport. The sharp foreground preserves the complete composition; matching
    current-scene cover imagery fills projector/ultrawide/portrait margins. */
@@ -3394,6 +3515,6 @@ body.touch #radio{left:max(110px,24%);right:max(170px,26%);bottom:150px;top:auto
  window.addEventListener('unhandledrejection',()=>fail('unhandled-rejection','เกมทำงานต่อไม่ได้ ลองเปิดใหม่ หากมีจุดตรวจที่บันทึกไว้ ให้เลือกเล่นต่อจากหน้าแรก'));
 })();
 </script>
-<script id="skyfront-game" src="/relight-hub/games/skyfront/assets/game-8dcfd57f38dcfed660fb.js" defer onerror="SkyfrontRecovery.fail('bundle-load','โหลดไฟล์เกมไม่สำเร็จ ตรวจการเชื่อมต่อแล้วลองใหม่')"></script>
+<script id="skyfront-game" src="/relight-hub/games/skyfront/assets/game-be556a9bc0397e7c38df.js" defer onerror="SkyfrontRecovery.fail('bundle-load','โหลดไฟล์เกมไม่สำเร็จ ตรวจการเชื่อมต่อแล้วลองใหม่')"></script>
 </body>
 </html>

@@ -124,7 +124,7 @@
   "assets/audio/sfx/explosion-medium.mp3": "39ab5f8694c7890b8fbff0f048a4d0b50ee8adc404c407bf13e3c6cf4b799d4b",
   "assets/audio/sfx/explosion-small.mp3": "28f0512ca1b92842a625d694f6d62f689452dd987b45cbb77919d7f6cf3c8399",
   "assets/audio/sfx/jet-cabin-smidoid.mp3": "88caae8cdc61bae2a1e38a384a23c4575aba5aace4cb77dedb558e1596a7cfaa",
-  "assets/game-8dcfd57f38dcfed660fb.js": "ac201e7e63055c7d22ea380957f05d7837bb8f303ce9e5e5754cb4c238627092",
+  "assets/game-be556a9bc0397e7c38df.js": "ed082ff3ad3ac8422a6d148176dad074edfa207231aafaf603cbcc9de7909e34",
   "assets/media/0609414fa68fd47a02ee.webp": "0609414fa68fd47a02ee3ccb6103897ee56b5ee0781efb5a695c8711c0421f48",
   "assets/media/0dc364b0a3217aa12668.glb": "0dc364b0a3217aa1266866ae9782b6a39eb716cae88f307aff3e1ed548d3e34c",
   "assets/media/12fbd62096b35eaa7a29.webp": "12fbd62096b35eaa7a2918d0427aa7a6fa7354bfed11d8aed02e464ecab07ec7",
@@ -185,6 +185,6 @@
   "assets/media/fd2aba286ed0752f58ba.webp": "fd2aba286ed0752f58ba8ad6429fe876c0d62eef749808f6e5c5e945da156582",
   "assets/media/ff8c7cab57e1dfa363a3.webp": "ff8c7cab57e1dfa363a38dc2726ed7a7fb02df541232d12468c0a95931758e8c",
   "horizon-relay.html": "1883bd6839c270221b83152f07c416870fff8a5b24a0a34e70b7be2326e5fe5b",
-  "index.html": "4a4ec4aa4365dfd19020a3f074b22fdec79a6073a7ec8ff90515223eec904a87",
+  "index.html": "6818a90f1a4e912ed487538ad81b26bcba4576681caf34cab2a8312ffb5597dc",
   "manifest.webmanifest": "6d1ad370a3de8034876c1847e70e54a07ff72d941f97a17309f35c3c84533361"
 }
