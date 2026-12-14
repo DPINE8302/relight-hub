@@ -2816,6 +2816,18 @@ body.touch .no-touch{display:none!important;}
 
 #pause [hidden]{display:none!important;}
 
+/* Secondary link; primary campaign buttons keep their hierarchy. */
+#title .sortie-top-tools .sf-mini-tab,#startup-recovery .sf-mini-tab{
+ display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+ padding:0 12px;font:600 13px/1.2 'LINE Seed Sans TH',sans-serif;
+ color:#cedbe5;border-radius:12px;text-decoration:none;white-space:nowrap;
+}
+#startup-recovery .sf-mini-tab{margin-top:20px;padding:0;color:#afc2d5;text-decoration:underline;text-underline-offset:4px;}
+#title .sortie-top-tools .sf-mini-tab:is(:hover,:focus-visible),#startup-recovery .sf-mini-tab:focus-visible{color:#f2c978;outline:1px solid currentColor;}
+@media(max-width:700px){
+ #title .sortie-top-tools .sf-mini-tab{padding:0 8px;font-size:12px;}
+}
+
 /* Inject after the original cinematic rules. Each visible scene owns an opaque
    viewport. The sharp foreground preserves the complete composition; matching
    current-scene cover imagery fills projector/ultrawide/portrait margins. */
@@ -3370,6 +3382,6 @@ body.touch #radio{left:max(110px,24%);right:max(170px,26%);bottom:150px;top:auto
  window.addEventListener('unhandledrejection',()=>fail('unhandled-rejection','เกมทำงานต่อไม่ได้ ลองเปิดใหม่ หากมีจุดตรวจที่บันทึกไว้ ให้เลือกเล่นต่อจากหน้าแรก'));
 })();
 </script>
-<script id="skyfront-game" src="/relight-hub/games/skyfront/assets/game-c4e3c6dbdf8cc3dbdc3a.js" defer onerror="SkyfrontRecovery.fail('bundle-load','โหลดไฟล์เกมไม่สำเร็จ ตรวจการเชื่อมต่อแล้วลองใหม่')"></script>
+<script id="skyfront-game" src="/relight-hub/games/skyfront/assets/game-9bd18145a0af881330b9.js" defer onerror="SkyfrontRecovery.fail('bundle-load','โหลดไฟล์เกมไม่สำเร็จ ตรวจการเชื่อมต่อแล้วลองใหม่')"></script>
 </body>
 </html>
