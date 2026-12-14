@@ -2827,6 +2827,18 @@ body.touch .no-touch{display:none!important;}
 @media(max-width:700px){
  #title .sortie-top-tools .sf-mini-tab{padding:0 8px;font-size:12px;}
 }
+/* No dependency on the host OS having Roman numerals or arrow glyphs. */
+#desktop-input #desktop-pause{font-size:0!important;line-height:0;}
+#desktop-input #desktop-pause::before{
+ content:"";display:inline-block;width:4px;height:13px;box-sizing:content-box;
+ border-inline:3px solid currentColor;vertical-align:middle;filter:drop-shadow(0 1px 2px #030b18);
+}
+.sf-mini-tab::after{
+ content:"";display:inline-block;flex:none;margin-inline-start:6px;width:10px;height:10px;
+ background:linear-gradient(currentColor 0 0) right top/8px 1.5px no-repeat,
+            linear-gradient(currentColor 0 0) right top/1.5px 8px no-repeat,
+            linear-gradient(135deg,transparent 44%,currentColor 45% 55%,transparent 56%);
+}
 
 /* Inject after the original cinematic rules. Each visible scene owns an opaque
    viewport. The sharp foreground preserves the complete composition; matching
@@ -3382,6 +3394,6 @@ body.touch #radio{left:max(110px,24%);right:max(170px,26%);bottom:150px;top:auto
  window.addEventListener('unhandledrejection',()=>fail('unhandled-rejection','เกมทำงานต่อไม่ได้ ลองเปิดใหม่ หากมีจุดตรวจที่บันทึกไว้ ให้เลือกเล่นต่อจากหน้าแรก'));
 })();
 </script>
-<script id="skyfront-game" src="/relight-hub/games/skyfront/assets/game-9bd18145a0af881330b9.js" defer onerror="SkyfrontRecovery.fail('bundle-load','โหลดไฟล์เกมไม่สำเร็จ ตรวจการเชื่อมต่อแล้วลองใหม่')"></script>
+<script id="skyfront-game" src="/relight-hub/games/skyfront/assets/game-8dcfd57f38dcfed660fb.js" defer onerror="SkyfrontRecovery.fail('bundle-load','โหลดไฟล์เกมไม่สำเร็จ ตรวจการเชื่อมต่อแล้วลองใหม่')"></script>
 </body>
 </html>
