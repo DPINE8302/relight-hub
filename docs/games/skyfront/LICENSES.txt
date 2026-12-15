@@ -1476,3 +1476,9 @@ agreed to in writing, software distributed under the License is distributed on
 an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express
 or implied. See the License for the specific language governing permissions and
 limitations under the License.
+
+
+Geological detail maps: Poly Haven / CC0 1.0 https://polyhaven.com/license
+Cliff Side — Dario Barresi, James Ray Cock, Jenelle van Heerden — https://polyhaven.com/a/cliff_side
+Aerial Rocks 01 — Rob Tuytel — https://polyhaven.com/a/aerial_rocks_01
+Original 1K JPG diffuse maps used as terrain inputs. Relief shading, geometry and flight environment are generated in Skyfront.

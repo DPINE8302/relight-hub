@@ -830,11 +830,11 @@ Adaptation: first240ms, mono, normalized and faded; mixed with short weapon
 body transients for RE:LIGHT's fictional cannon.
 
 Kenney Sci-Fi Sounds1.0, created/distributed by Kenney,2020-10-11
-Source: https://kenney.nl/relight-hub/games/skyfront/assets/sci-fi-sounds
+Source: https://kenney.nl/assets/sci-fi-sounds
 License: Creative Commons Zero1.0
 https://creativecommons.org/publicdomain/zero/1.0/
 Creator archive:
-https://kenney.nl/media/pages/relight-hub/games/skyfront/assets/sci-fi-sounds/6b296f9ecf-1677589334/kenney_sci-fi-sounds.zip
+https://kenney.nl/media/pages/assets/sci-fi-sounds/6b296f9ecf-1677589334/kenney_sci-fi-sounds.zip
 Selected originals: Audio/explosionCrunch_000.ogg, explosionCrunch_002.ogg,
 lowFrequency_explosion_000.ogg. Original files preserved under
 assets/audio/original/sfx; original license in reference/KENNEY-SFX-LICENSE.txt.
@@ -1483,6 +1483,11 @@ an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express
 or implied. See the License for the specific language governing permissions and
 limitations under the License.
 
+
+Geological detail maps: Poly Haven / CC0 1.0 https://polyhaven.com/license
+Cliff Side — Dario Barresi, James Ray Cock, Jenelle van Heerden — https://polyhaven.com/a/cliff_side
+Aerial Rocks 01 — Rob Tuytel — https://polyhaven.com/a/aerial_rocks_01
+Original 1K JPG diffuse maps used as terrain inputs. Relief shading, geometry and flight environment are generated in Skyfront.
 -->
 <!--
 THESIS: Relight Skyfront invites the pilot into a cinematic coastal command room to one mission and two fights.
@@ -1501,9 +1506,9 @@ FORM: User-pinned Skyfront image reference and explicit Relight Skyfront rebrand
 <meta name="theme-color" content="#070B17">
 <title>RELIGHT SKYFRONT / Fighter</title>
 <style>
-@font-face{font-family:"LINE Seed Sans TH";src:url(/relight-hub/games/skyfront/assets/media/caf74c95ba957707253e.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;}
-@font-face{font-family:"LINE Seed Sans TH";src:url(/relight-hub/games/skyfront/assets/media/63a428a7989a73de4e90.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap;}
-@font-face{font-family:"LINE Seed Sans TH";src:url(/relight-hub/games/skyfront/assets/media/d3650b99c0ba298365c7.woff2) format("woff2");font-weight:800;font-style:normal;font-display:swap;}
+@font-face{font-family:"LINE Seed Sans TH";src:url(/assets/media/caf74c95ba957707253e.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:"LINE Seed Sans TH";src:url(/assets/media/63a428a7989a73de4e90.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap;}
+@font-face{font-family:"LINE Seed Sans TH";src:url(/assets/media/d3650b99c0ba298365c7.woff2) format("woff2");font-weight:800;font-style:normal;font-display:swap;}
 
   :root {
     color-scheme: dark;
@@ -1952,11 +1957,11 @@ FORM: User-pinned Skyfront image reference and explicit Relight Skyfront rebrand
   @media(max-width:640px) { #opening-pilot {width:65vw;height:65vw;left:15%;top:20%;} #opening-hq{width:90px;height:90px;right:8%;} #opening-vape{left:55%;top:38%;} #opening-aerosol{top:30%;} #opening-captions{bottom:13vh;} }
   @media(prefers-reduced-motion:reduce) { #opening * { animation:none!important; transition:none!important; } }
 
-  #opening-art { background-image:url(/relight-hub/games/skyfront/assets/media/12fbd62096b35eaa7a29.webp); background-size:cover; background-position:center; transition:background-image .3s; }
+  #opening-art { background-image:url(/assets/media/12fbd62096b35eaa7a29.webp); background-size:cover; background-position:center; transition:background-image .3s; }
   #opening-art > svg { display:none; }
-  #opening[data-scene="pilot"] #opening-art,#opening[data-scene="exposure"] #opening-art { background-image:url(/relight-hub/games/skyfront/assets/media/8d1429e4c48b5d537511.webp); }
-  #opening[data-scene="cockpit"] #opening-art { background-image:url(/relight-hub/games/skyfront/assets/media/9a6f4291a2b15e5901c8.webp); filter:none; }
-  #opening[data-scene="clearance"] #opening-art { background-image:url(/relight-hub/games/skyfront/assets/media/60762f0e00a75a9851de.webp); filter:none; }
+  #opening[data-scene="pilot"] #opening-art,#opening[data-scene="exposure"] #opening-art { background-image:url(/assets/media/8d1429e4c48b5d537511.webp); }
+  #opening[data-scene="cockpit"] #opening-art { background-image:url(/assets/media/9a6f4291a2b15e5901c8.webp); filter:none; }
+  #opening[data-scene="clearance"] #opening-art { background-image:url(/assets/media/60762f0e00a75a9851de.webp); filter:none; }
   #opening[data-scene="cockpit"] #opening-cockpit,#opening[data-scene="clearance"] #opening-cockpit { display:none; }
 
   #pilot-report .debrief-learning p{font-size:12px;line-height:1.6;margin:7px 0;color:#d7d1c3;}
@@ -2961,6 +2966,842 @@ html:lang(en) #app button[data-act=back]>span.en{display:none;}
  body:not(.touch) #app:not(.sandbox-flight) #tactical-map{width:clamp(88px,16vw,116px);}
 }
 
+/* Small paint studies in the existing weather controls; no download. */
+#sandbox-tools-panel .coastal-skies button{
+ position:relative;display:grid;gap:7px;align-content:start;
+ border-radius:9px;line-height:1.45;font-size:12px;min-height:68px;
+ padding:4px 3px 6px;color:#c5d6df;
+}
+#sandbox-tools-panel .coastal-skies button::before{
+ --scene:linear-gradient(#476e9c,#e4b09c 66%,#4b6b79 68%,#294553);
+ content:"";display:block;width:100%;height:35px;border-radius:6px;
+ background:linear-gradient(155deg,transparent 69%,#0e2334 70%) bottom right/50% 65% no-repeat,
+  linear-gradient(23deg,#223446 31%,transparent 32%) bottom left/61% 54% no-repeat,
+  var(--scene);
+ box-shadow:inset 0 0 0 1px #e8f5ff15;
+}
+#sandbox-tools-panel .coastal-skies button[data-weather=coast]::before{
+ --scene:radial-gradient(circle at 65% 53%,#fff2ca 0 6%,transparent 8%),
+  linear-gradient(#547da5,#ffca9f 66%,#78929b 68%,#244753);
+}
+#sandbox-tools-panel .coastal-skies button[data-weather=fair]::before{
+ --scene:radial-gradient(circle at 65% 34%,#fffbe8 0 6%,transparent 8%),
+  linear-gradient(#2765a0,#b6e4f0 66%,#3293aa 68%,#194b68);
+}
+#sandbox-tools-panel .coastal-skies button[data-weather=shower]::before{
+ --scene:repeating-linear-gradient(110deg,transparent 0 5px,#e5f6ff40 6px,transparent 7px),
+  radial-gradient(circle at 67% 45%,#ffffeb 0 6%,#f5d89766 9%,transparent 42%),
+  linear-gradient(#47647c,#ecbd94 66%,#7c9aa2 68%,#284a5c);
+}
+#sandbox-tools-panel .coastal-skies button[data-weather=monsoon]::before{
+ --scene:repeating-linear-gradient(115deg,transparent 0 2px,#f0faff40 3px,transparent 4px),
+  linear-gradient(#20304b,#5c8090 40%,#86a3b2 66%,#486781 68%,#132b48);
+}
+#sandbox-tools-panel .coastal-skies button[aria-pressed=true]{
+ color:#f3d296;background:#f3c67912;box-shadow:inset 0 0 0 1px #efc580a6;
+}
+#sandbox-tools-panel #sky-weather-note{margin:8px 0 0;min-height:1.6em;}
+@media(max-width:364px){
+ #sandbox-tools-panel .coastal-skies{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(prefers-contrast:more){
+ #sandbox-tools-panel .coastal-skies button[aria-pressed=true]{outline:2px solid currentColor;}
+}
+
+/* Canyon Escort stays part of the original cockpit. Keep the same native
+   speed/altitude strip, radio, touch targets and keyboard focus treatment. */
+#skyfront-glass[hidden],#wake-switch[hidden],#glass-drawer[hidden]{display:none!important;}
+#app.skyglass :is(#flight-navigation,#tactical-map,#hudc,#banner,.hud-tr,.hud-br,.hud-tl){visibility:hidden!important;}
+#app.wing-sortie #wake-switch{
+ position:absolute;top:max(8px,env(safe-area-inset-top));right:calc(max(10px,env(safe-area-inset-right)) + 153px);z-index:13;
+ display:grid;place-items:center;height:42px;padding:0 9px;
+ color:#fff9e9;font:600 12px/1.4 "LINE Seed Sans TH",sans-serif;
+ border:0;background:none;cursor:pointer;touch-action:manipulation;pointer-events:auto;
+ text-shadow:0 1px 3px #03050b,0 0 7px #03050b;
+}
+#app.wing-sortie:not(.skyglass) #wake-switch{top:auto;bottom:max(82px,env(safe-area-inset-bottom));right:16px;}
+body:not(.touch) #app:is(.skyglass,.gull-sortie,.night-sortie,.check-sortie,.free-vista) #desktop-input:not([hidden]){
+ position:absolute!important;top:max(8px,env(safe-area-inset-top))!important;right:max(10px,env(safe-area-inset-right))!important;
+ bottom:auto!important;left:auto!important;transform:none!important;width:auto!important;min-width:0!important;
+ display:grid!important;grid-template-columns:38px 70px 38px!important;gap:2px!important;align-items:start!important;
+ border:0!important;color:#f7f5ec!important;background:none!important;padding:0!important;
+}
+body:not(.touch) #app:is(.skyglass,.gull-sortie,.night-sortie,.check-sortie,.free-vista) #desktop-input button,
+body:not(.touch) #app:is(.skyglass,.gull-sortie,.night-sortie,.check-sortie,.free-vista) #desktop-input #engine-state{
+ width:100%!important;min-width:0!important;max-width:none!important;height:42px!important;
+ font-size:11px!important;font-weight:600!important;padding:0 3px!important;
+ color:#f7f5ec!important;background:none!important;border:0!important;
+ text-shadow:0 1px 3px #03050b,0 0 7px #03050b!important;
+}
+#app:is(.skyglass,.gull-sortie,.night-sortie,.check-sortie,.free-vista) #desktop-input #glass-drawer{grid-column:1;grid-row:1;}
+#app:is(.skyglass,.gull-sortie,.night-sortie,.check-sortie,.free-vista) #desktop-input #camera-view{grid-column:2;grid-row:1;}
+#app:is(.skyglass,.gull-sortie,.night-sortie,.check-sortie,.free-vista) #desktop-input #desktop-pause{grid-column:3;grid-row:1;font-size:0!important;}
+#app:is(.skyglass,.gull-sortie,.night-sortie,.check-sortie,.free-vista) #desktop-input:is(.flight-tools-open) :is(#engine-state,#auto-fire,#level-hold,#watch-flight){grid-column:1/-1;justify-content:center;}
+#app:is(.skyglass,.gull-sortie,.night-sortie,.check-sortie,.free-vista) #desktop-input:not(.flight-tools-open) :is(#engine-state,#auto-fire,#level-hold,#watch-flight){display:none!important;}
+#app:is(.skyglass,.gull-sortie,.night-sortie,.check-sortie,.free-vista) #desktop-input #desktop-pause::before{display:inline-block!important;filter:drop-shadow(0 1px 3px #020812);}
+body:not(.touch) #app:is(.skyglass,.gull-sortie,.night-sortie,.check-sortie,.free-vista) #desktop-input.flight-tools-open:not([hidden]),
+body:not(.touch) #app:is(.skyglass,.gull-sortie,.night-sortie,.check-sortie,.free-vista) #desktop-input button:is(:hover,:focus-visible,[aria-expanded=true]),
+#app.wing-sortie #wake-switch:is(:hover,:focus-visible){color:#ffdc91!important;background:#091729d9!important;}
+#app:is(.skyglass,.gull-sortie,.night-sortie,.check-sortie,.free-vista) #desktop-input button:focus-visible,#app.wing-sortie #wake-switch:focus-visible{
+ outline:2px solid #f2c978!important;outline-offset:1px;
+}
+body:not(.touch) #app.free-vista #desktop-input #next-landmark{grid-column:1/-1;white-space:normal;}
+body:not(.touch) #app.free-vista #desktop-input:not(.flight-tools-open) #next-landmark{display:none!important;}
+body:not(.touch) #app.free-vista #desktop-input #engine-state{display:grid;place-items:center;}
+body:not(.touch) #app.free-vista #desktop-input.flight-tools-open{background:#031424db!important;}
+body:not(.touch) #app.free-vista #flight-navigation{
+ top:max(35px,env(safe-area-inset-top))!important;width:min(500px,calc(100vw - 142px))!important;
+}
+body.touch #app.free-vista #flight-navigation{
+ top:calc(max(8px,env(safe-area-inset-top)) + 49px)!important;
+ width:min(468px,calc(100vw - 136px - env(safe-area-inset-left) - env(safe-area-inset-right)))!important;
+ filter:drop-shadow(0 1px 1px #030913d9);
+}
+@media(min-width:980px) and (orientation:landscape){
+ body.touch #app.free-vista #flight-navigation{top:max(12px,env(safe-area-inset-top))!important;}
+}
+body:not(.touch) #app.free-vista #air-data{bottom:16px;right:max(14px,env(safe-area-inset-right));}
+body:not(.touch) #app.free-vista #air-data strong{font-size:clamp(20px,3.2vw,32px);}
+@media(max-width:660px){
+ body:not(.touch) #app.free-vista #air-data>div{min-width:58px;padding-left:6px;}
+ body:not(.touch) #app.free-vista #air-data small{font-size:10px;}
+ body:not(.touch) #app.free-vista #air-data small span{font-size:9px;}
+ body:not(.touch) #app.free-vista #flight-navigation{top:44px!important;}
+}
+#app.skyglass #condition-visuals:not([hidden]){
+ position:fixed;top:max(72px,calc(env(safe-area-inset-top) + 56px));left:max(2.6vw,calc(env(safe-area-inset-left) + 14px));
+ width:clamp(184px,24vw,286px);max-width:35vw;transform:none;text-align:left;
+ background:none!important;padding:0!important;border:0;line-height:1.44;
+ text-shadow:0 1px 3px #020812,0 0 6px #020812;
+}
+#app.skyglass #condition-visuals strong{color:#f2c978;}
+/* Keep the native instrument typography. The phone's air data sits under
+   the camera button, leaving the throttle pair at the thumb edge instead
+   of on the player's wings. Reserve both sides of the screen for notches. */
+body.touch #app.wing-sortie #wake-switch{
+ top:max(8px,env(safe-area-inset-top));right:calc(max(16px,env(safe-area-inset-right)) + 232px);min-width:72px;height:48px;
+}
+body.touch #app.skyglass #radio{
+ left:calc(max(18px,env(safe-area-inset-left)) + 261px);
+ right:calc(max(16px,env(safe-area-inset-right)) + 211px);
+ top:auto;bottom:max(11px,env(safe-area-inset-bottom));gap:7px;
+ width:auto;max-width:520px;margin-inline:auto;pointer-events:none;
+ text-shadow:0 1px 3px #020812,0 0 6px #020812;
+}
+body.touch #app.skyglass #radio .r-body{padding:0;}
+body.touch #app.skyglass #radio .r-name{margin-bottom:2px;letter-spacing:.04em;}
+body.touch #app.skyglass #radio .r-text{line-height:1.4;min-height:0;font-weight:500;}
+@media(max-width:940px), (max-height:500px){
+ body.touch #app.skyglass #air-data{
+  top:max(60px,calc(env(safe-area-inset-top) + 54px));gap:16px;flex-direction:row;align-items:flex-start;
+  width:max-content;white-space:nowrap;
+ }
+ body.touch #app.skyglass #air-data>div{width:62px;flex:none;}
+ body.touch #app.skyglass #touch [data-code=TouchBrake],
+ body.touch #app.skyglass #touch [data-code=TouchBoost]{right:calc(var(--touch-edge) + 12px);}
+ body.touch #app.skyglass #touch [data-code=TouchBoost]{bottom:calc(var(--touch-floor) + 130px);}
+}
+@media(max-width:759px){
+ #app.wing-sortie #wake-switch{font-size:11px;padding-inline:6px;min-width:70px;}
+ body.touch #app.skyglass #touch #touch-autopilot{width:76px;}
+ body.touch #app.skyglass #touch #touch-camera{right:calc(var(--touch-edge) + 134px);width:58px;}
+ body.touch #app.skyglass #wake-switch{right:calc(max(16px,env(safe-area-inset-right)) + 196px);}
+ body.touch #app.skyglass #radio{
+  left:max(2.6vw,calc(env(safe-area-inset-left) + 14px));right:auto;
+  top:max(50px,calc(env(safe-area-inset-top) + 49px));bottom:auto;
+  width:min(45vw,306px);margin:0;
+ }
+ /* Shadow follows the glyph, so a bright gap never needs a dark
+    rectangle across the cliffs. Keep the original Thai marks open. */
+ body.touch #app.skyglass :is(#radio .r-name,#radio .r-text,#condition-visuals,#condition-visuals strong){
+  text-shadow:0 1px 2px #020812,0 0 3px #020812,0 0 7px #020812;
+  paint-order:stroke fill;-webkit-text-stroke:1.35px #06111eac;
+ }
+ body.touch #app.skyglass #radio .r-text{font-weight:600;}
+ /* Reserve the radio baseline throughout its fade. A removed .on flag
+    does not mean the outgoing caption is already invisible. */
+ body.touch #app.skyglass #radio{transform:none;transition-property:opacity;}
+ body.touch #app.skyglass #condition-visuals:not([hidden]){
+  top:max(123px,calc(env(safe-area-inset-top) + 119px));width:42vw;max-width:42vw;
+ }
+}
+@media(max-height:340px){
+ body.touch #app.skyglass #air-data strong{font-size:17px;line-height:1.12;}
+ body.touch #app.skyglass #air-data small{font-size:9px;line-height:1.28;}
+}
+@media(prefers-contrast:more){
+ #app.wing-sortie #wake-switch,#app.skyglass #condition-visuals:not([hidden]),
+ body:not(.touch) #app:is(.skyglass,.gull-sortie,.night-sortie,.check-sortie):not(.sandbox-flight) #desktop-input:not([hidden]){background:#020a14da!important;}
+}
+/* These are the existing briefing room and three actor takes. Place
+   the relief above the room vignette; let one cut carry one flight cue. */
+#app #mission-briefing-room:is([data-mission=canyon-escort],[data-mission=coastal-guard],[data-mission=night-signal]) .briefing-projection{
+ z-index:1;border-radius:2px;box-shadow:0 10px 44px #0005;background:#0b1c28;
+}
+#app #mission-briefing-room:is([data-mission=canyon-escort],[data-mission=coastal-guard],[data-mission=night-signal]) .briefing-projection small{
+ background:none;left:0;right:0;top:0;padding:12px 16px 16px;color:#fff1ce;letter-spacing:.1em;
+ text-shadow:0 1px 3px #050b15;background:linear-gradient(180deg,#041428cd,transparent);font-size:13px;
+}
+#app #mission-briefing-room:is([data-mission=canyon-escort],[data-mission=coastal-guard],[data-mission=night-signal]) .briefing-map-key{
+ color:#ffdaa1;font-size:clamp(13px,1.25vw,18px);line-height:1.45;text-shadow:0 1px 3px #061227;
+ background:linear-gradient(0deg,#041426ed 12%,#041426a6 65%,transparent);padding:24px 16px 11px;
+}
+#app #mission-briefing-room :is(.briefing-skip,.briefing-subtitles){z-index:3;}
+@media(max-height:450px){
+ #app #mission-briefing-room:is([data-mission=canyon-escort],[data-mission=coastal-guard],[data-mission=night-signal]) .briefing-projection{
+  top:16%;left:3.7%;right:41%;height:auto;aspect-ratio:16/9;max-height:78vh;
+ }
+ #app #mission-briefing-room:is([data-mission=canyon-escort],[data-mission=coastal-guard],[data-mission=night-signal]) .briefing-projection small{font-size:11px;padding:8px 10px 15px;}
+ #app #mission-briefing-room:is([data-mission=canyon-escort],[data-mission=coastal-guard],[data-mission=night-signal]) .briefing-map-key{padding:14px 10px 7px;}
+ #app #mission-briefing-room:is([data-mission=canyon-escort],[data-mission=coastal-guard],[data-mission=night-signal]) .briefing-subtitles{
+  top:25%;left:62%;right:3.8%;text-align:start;bottom:4%;text-shadow:0 1px 3px #020812,0 0 8px #020812;
+ }
+}
+@media(max-height:450px) and (min-aspect-ratio:5/2){
+ #app #mission-briefing-room:is([data-mission=canyon-escort],[data-mission=coastal-guard],[data-mission=night-signal]) .briefing-projection{max-width:139vh;left:9%;}
+}
+/* The same room after dark: dim the background photograph only. */
+#app #mission-briefing-room[data-mission=night-signal] .briefing-room-plate{
+ filter:brightness(.63) contrast(1.05) saturate(.59);
+}
+#app #mission-briefing-room[data-mission=night-signal] .briefing-map-key{
+ white-space:normal;text-wrap:balance;line-height:1.26;font-size:clamp(11px,1.32vw,15px);
+}
+#app #mission-briefing-room[data-mission=night-signal] .briefing-terrain-map{
+ filter:saturate(.75) contrast(1.06);
+}
+/* Keep Retry, Title and the grade in the initial phone view without
+   removing the original report, transcript or keyboard actions. */
+@media(orientation:landscape) and (max-height:520px) and (min-width:540px){
+ #app #results .panel{
+  display:grid;grid-template-columns:1.08fr 1fr;gap:5px clamp(18px,4vw,48px);
+  grid-template-areas:"title title" "sub sub" "stats total" "stats grade" "stats award" "actions actions" "report report";
+  padding:10px max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left));
+  align-content:start;max-width:735px;
+ }
+ #app #results .p-title{grid-area:title;font-size:clamp(20px,5.8vh,26px);margin:0;padding-bottom:3px;line-height:1.32;}
+ #app #results .p-sub{grid-area:sub;margin:0 0 4px;font-size:14px;line-height:1.47;}
+ #app #results .res-grid{grid-area:stats;align-self:start;gap:4px 8px;margin:2px 0;line-height:1.48;font-size:13px;letter-spacing:0;}
+ #app #results .res-total{grid-area:total;margin:0;border:0;padding:0;align-items:center;}
+ #app #results .res-total .lbl{letter-spacing:.1em;font-size:11px;color:#efcc87;}
+ #app #results .res-total .num{font-size:27px;}
+ #app #results .rank{grid-area:grade;min-height:40px;margin:0;gap:12px;}
+ #app #results .rank .r{font-size:42px;}
+ #app #results .rank .meta{font-size:12px;line-height:1.4;}
+ #app #results .medal{grid-area:award;font-size:10px;margin:0;min-height:18px;}
+ #app #results #resmenu{grid-area:actions;display:grid;grid-template-columns:1fr 1fr;margin:4px 0 0;gap:8px 14px;}
+ #app #results #resmenu .mi{grid-column:auto;min-height:44px;padding:6px 10px;font-size:14px;}
+ #app #results #pilot-report{grid-area:report;margin-top:3px;}
+}
+#app.river-arrival :is(.hud-tl,.hud-tr,.hud-br,#hudc,#air-data,#desktop-input,#touch,#pilot-fact){visibility:hidden!important;}
+
+/* Keep direction and rescue information in the original ribbon. The
+   three flight options live to its right, not across the sea horizon. */
+body:not(.touch) #app.gull-sortie:not(.sandbox-flight) #desktop-input:not([hidden]){
+ right:calc(max(15px,env(safe-area-inset-right)) + 89px)!important;
+}
+body:not(.touch) #app.gull-sortie:not(.sandbox-flight) #flight-navigation{
+ filter:drop-shadow(0 1px 1.2px #030d18ef);
+}
+@media(min-width:965px){
+ body:not(.touch) #app.gull-sortie:not(.sandbox-flight) #flight-navigation{top:max(11px,env(safe-area-inset-top))!important;width:min(42vw,490px)!important;}
+}
+@media(max-width:964px){
+ body:not(.touch) #app.gull-sortie:not(.sandbox-flight) #flight-navigation{top:max(37px,env(safe-area-inset-top))!important;width:min(59vw,441px)!important;}
+}
+body:not(.touch) #app.gull-sortie:not(.sandbox-flight) #radio{
+ background:linear-gradient(90deg,transparent,#04121ed4 10%,#04121eaa 80%,transparent)!important;
+ border:0!important;text-shadow:0 1px 3px #020812;
+}
+/* Narrow night flights keep the original flight ribbon and controls.
+   Persistent key hints use the same reversible disclosure as the coast. */
+body:not(.touch) #app:is(.night-sortie,.check-sortie):not(.sandbox-flight) #desktop-input:not([hidden]){
+ right:calc(max(15px,env(safe-area-inset-right)) + 88px)!important;
+}
+body:not(.touch) #app.night-sortie:not(.sandbox-flight) #flight-navigation{
+ top:max(12px,env(safe-area-inset-top))!important;
+ width:min(35vw,490px)!important;filter:drop-shadow(0 1px 1.2px #030d18ef);
+}
+@media(max-width:1110px){
+ body:not(.touch) #app.night-sortie:not(.sandbox-flight) #flight-navigation{
+  top:max(36px,env(safe-area-inset-top))!important;width:min(76vw,451px)!important;
+ }
+ body:not(.touch) #app:is(.night-sortie,.check-sortie):not(.sandbox-flight) #desktop-input:not([hidden]){
+  top:max(1px,env(safe-area-inset-top))!important;
+ }
+}
+body:not(.touch) #app:is(.night-sortie,.check-sortie):not(.sandbox-flight) #radio{
+ background:linear-gradient(90deg,transparent,#04121ed4 10%,#04121eaa 80%,transparent)!important;
+ border:0!important;text-shadow:0 1px 3px #020812;
+}
+body.touch #app:is(.night-sortie,.check-sortie) #glass-drawer{display:none!important;}
+/* Keep speaker, illustrated content and subtitles in separate space.
+   This targets only the original illustrated beats, never the feature film. */
+#learning-scene:not([data-cinema="true"]) .learning-actor{
+ left:max(4.25%,env(safe-area-inset-left));width:15vw;height:min(24vh,15vw);bottom:11%;
+}
+#learning-scene:not([data-cinema="true"]) .learning-copy{
+ left:max(21%,calc(env(safe-area-inset-left) + 15vw + 8px));right:max(5%,env(safe-area-inset-right));bottom:max(10%,env(safe-area-inset-bottom));
+ text-shadow:0 1px 2px #020812,0 0 6px #020812;
+}
+#learning-scene:not([data-cinema="true"]) .learning-copy small{
+ display:block;line-height:1.45;font-size:13px;font-weight:600;letter-spacing:.025em;
+}
+#learning-scene:not([data-cinema="true"]) .learning-copy span{
+ display:block;font-size:clamp(11px,1.25vw,14px);line-height:1.4;color:#d5e2ea;
+}
+@media(orientation:landscape) and (max-height:540px){
+ #learning-scene:not([data-cinema="true"]) .learning-shade{
+  background:linear-gradient(0deg,#030d18ed,rgba(3,13,24,.68) 29%,transparent 57%);
+ }
+ #learning-scene:not([data-cinema="true"]) .learning-copy{
+  left:max(19vw,calc(env(safe-area-inset-left) + 15vw));right:max(3%,env(safe-area-inset-right));
+  bottom:max(5.5%,calc(env(safe-area-inset-bottom) + 6px));
+ }
+ #learning-scene:not([data-cinema="true"]) .learning-copy p{
+  font-size:clamp(15px,4.9vh,21px);line-height:1.36;margin:4px 0 6px;
+ }
+ #learning-scene:not([data-cinema="true"]) .learning-actor{
+  left:max(2.1vw,env(safe-area-inset-left));width:14.5vw;height:26vh;bottom:max(7.5%,env(safe-area-inset-bottom));
+ }
+ #learning-scene:not([data-cinema="true"]):not([data-organ="airway"]) .learning-object{
+  width:55vw;left:22.5%;top:3.6%;height:48%;
+ }
+}
+@media(orientation:portrait) and (max-width:700px){
+ #learning-scene:not([data-cinema="true"]) .learning-actor{left:0;width:18vw;height:22vw;bottom:14%;}
+ #learning-scene:not([data-cinema="true"]) .learning-copy{left:19%;bottom:max(7%,env(safe-area-inset-bottom));}
+ #learning-scene:not([data-cinema="true"]) .learning-copy p{font-size:17px;line-height:1.42;margin:6px 0;}
+}
+/* Preserve the normal detector and keyboard shortcuts. On small
+   landscapes the native compass clears the pause/zoom control row. */
+body:not(.touch) #app:is(.night-sortie,.gull-sortie):not(.sandbox-flight) #desktop-input #glass-drawer[data-observing="true"]{
+ font-size:10px!important;padding-inline:0!important;color:#ffd78a!important;
+}
+body.touch #app.night-sortie #flight-navigation{
+ top:calc(max(7px,env(safe-area-inset-top)) + 41px)!important;
+ width:min(437px,calc(100vw - 158px - env(safe-area-inset-left) - env(safe-area-inset-right)))!important;
+ filter:drop-shadow(0 1px 1.1px #030d18cd);
+}
+body.touch #app.night-sortie #radio{
+ left:max(122px,calc(env(safe-area-inset-left) + 104px));right:max(160px,calc(env(safe-area-inset-right) + 142px));
+ width:auto;max-width:450px;top:auto;bottom:max(12px,env(safe-area-inset-bottom));margin:auto;
+ background:linear-gradient(90deg,transparent,#04121ed4 10%,#04121eaa 85%,transparent)!important;
+ border:0!important;text-shadow:0 1px 3px #020812;
+}
+body.touch #app.night-sortie #radio .r-text{font-size:12px;line-height:1.4;}
+body.touch #app.night-sortie #condition-visuals:not([hidden]){
+ top:max(152px,calc(env(safe-area-inset-top) + 145px));left:max(10px,env(safe-area-inset-left));width:clamp(137px,23vw,192px);transform:none;
+ font-size:12px;line-height:1.38;text-align:left;background:none;padding:0;text-shadow:0 1px 3px #020812,0 0 6px #020812;
+}
+@media(max-height:380px){
+ body.touch #app.night-sortie #air-data{top:max(76px,calc(env(safe-area-inset-top) + 72px));gap:4px;}
+ body.touch #app.night-sortie #air-data strong{font-size:18px;}
+}
+/* The event subtitle borrows the compass band while someone is speaking.
+   The live objective and speed/altitude stay out; none of the buttons move. */
+@media(max-height:470px),(max-width:920px){
+ body.touch #app.night-sortie #radio{
+  top:calc(max(7px,env(safe-area-inset-top)) + 47px);bottom:auto;
+  left:max(17px,env(safe-area-inset-left));right:max(110px,calc(env(safe-area-inset-right) + 95px));
+  margin-inline:auto;max-width:520px;transform:none;pointer-events:none;gap:7px;transition-property:opacity;
+ }
+ body.touch #app.night-sortie #radio .r-body{padding:0 4px 1px;border:0;background:transparent;clip-path:none;}
+ body.touch #app.night-sortie #radio .r-text{font-size:13px;line-height:1.31;min-height:0;}
+ body.touch #app.night-sortie #radio .r-name{font-size:10px;margin-bottom:3px;}
+ body.touch #app.night-sortie #hud .lives{margin-top:0;transform:translateY(-3px);}
+ body.touch #app.night-sortie:has(#radio.on) #tactical-map{visibility:hidden;}
+ body.touch #app.night-sortie:has(#radio.on) #flight-navigation{
+  top:calc(max(7px,env(safe-area-inset-top)) + 56px)!important;clip-path:inset(46% 0 0 0);
+ }
+ body.touch #app.night-sortie #condition-visuals:not([hidden]){top:max(163px,calc(env(safe-area-inset-top) + 155px));}
+}
+/* Same place and shortcut for the rescue trim as the river option.
+   It never presses steering inputs; a throttle adjustment disengages. */
+#app.gull-sortie #wake-switch{
+ position:absolute;z-index:13;top:max(8px,env(safe-area-inset-top));right:max(258px,calc(env(safe-area-inset-right) + 243px));
+ height:43px;min-width:85px;padding:0 7px;border:0;background:none;pointer-events:auto;touch-action:manipulation;
+ font:600 13px/1.4 "LINE Seed Sans TH",sans-serif;color:#fff5dd;text-shadow:0 1px 2px #020812,0 0 5px #020812;
+}
+#app.gull-sortie #wake-switch[aria-pressed=true]{color:#ffdc91;}
+#app.gull-sortie #wake-switch{
+ text-shadow:0 1px 2px #020812,0 0 3px #020812,0 0 7px #020812;
+ paint-order:stroke fill;-webkit-text-stroke:1px #06111ec4;
+}
+#app.gull-sortie #wake-switch:is(:focus-visible,:hover){background:#122237bc;outline:1px solid #ffd389;}
+@media(min-width:965px){
+ body:not(.touch) #app.gull-sortie #wake-switch{top:auto;right:max(16px,env(safe-area-inset-right));bottom:96px;}
+}
+body.touch #app.gull-sortie #wake-switch{
+ top:max(8px,env(safe-area-inset-top));right:calc(var(--touch-edge,max(16px,env(safe-area-inset-right))) + 229px);
+ min-width:74px;height:48px;font-size:12px;
+}
+@media(max-width:739px){
+ body.touch #app.gull-sortie #touch #touch-autopilot{width:76px;}
+ body.touch #app.gull-sortie #touch #touch-camera{right:calc(var(--touch-edge) + 132px);width:55px;}
+ body.touch #app.gull-sortie #wake-switch{
+  right:calc(max(16px,env(safe-area-inset-right)) + 190px);min-width:64px;font-size:11px;
+ }
+}
+/* At 568×320, settle the original compass BELOW the touch rail. Its
+   single rescue line stays 13px instead of the old two 5px rows. */
+body.touch #app.gull-sortie #flight-navigation{
+ top:calc(max(10px,env(safe-area-inset-top)) + 41px)!important;
+ width:min(434px,calc(100vw - 148px - env(safe-area-inset-left) - env(safe-area-inset-right)))!important;
+ filter:drop-shadow(0 1px 1px #020812a0);
+}
+body.touch #app.gull-sortie #touch #touch-camera{background:transparent!important;}
+body.touch #app.gull-sortie #radio{
+ left:max(128px,calc(env(safe-area-inset-left) + 92px));right:max(124px,calc(env(safe-area-inset-right) + 92px));
+ width:auto;margin:auto;max-width:464px;top:auto;bottom:94px;text-shadow:0 1px 2px #061324,0 0 5px #061324;
+ transition-property:opacity;transform:none;pointer-events:none;
+}
+@media(max-height:375px){
+ body.touch #app.gull-sortie #flight-navigation{top:calc(max(6px,env(safe-area-inset-top)) + 39px)!important;}
+ body.touch #app.gull-sortie #radio{
+  top:calc(max(6px,env(safe-area-inset-top)) + 103px);bottom:auto;
+  left:max(18px,env(safe-area-inset-left));right:auto;max-width:70vw;
+ }
+ body.touch #app.gull-sortie:has(#radio.on) #tactical-map{visibility:hidden;}
+ body.touch #app.gull-sortie #radio .r-body{padding:0;}
+ body.touch #app.gull-sortie #radio .r-text{font-size:13px;line-height:1.35;min-height:0;}
+}
+/* Keep the short physiology beat clear of the aircraft, altitude,
+   throttle and thumb sweep. Preserve the full educational cutaway. */
+#app.gull-sortie #condition-visuals:not([hidden]){
+ top:max(111px,calc(env(safe-area-inset-top) + 106px));left:max(16px,env(safe-area-inset-left));transform:none;
+ font:600 13px/1.44 "LINE Seed Sans TH",sans-serif;text-align:left;background:none!important;padding:0!important;
+ width:clamp(144px,21vw,233px);text-shadow:0 1px 2px #020812,0 0 4px #020812,0 0 7px #020812;
+ paint-order:stroke fill;-webkit-text-stroke:1px #06111eac;
+}
+#app.gull-sortie #condition-visuals strong{color:#ffdf9c;}
+body.touch #app.gull-sortie #condition-visuals:not([hidden]){
+ top:max(154px,calc(env(safe-area-inset-top) + 147px));
+}
+body.touch #app.gull-sortie #radio :is(.r-name,.r-text){
+ text-shadow:0 1px 2px #020812,0 0 3px #020812,0 0 7px #020812;paint-order:stroke fill;
+ -webkit-text-stroke:1px #06111eac;
+}
+@media(max-height:380px){
+ body.touch #app.gull-sortie #air-data{
+  top:max(76px,calc(env(safe-area-inset-top) + 72px));gap:4px;
+ }
+ body.touch #app.gull-sortie #air-data strong{font-size:18px;}
+ body.touch #app.gull-sortie #touch [data-code=TouchBoost]{right:calc(var(--touch-edge) + 132px);bottom:calc(var(--touch-floor) + 130px);}
+ body.touch #app.gull-sortie #touch [data-code=TouchBrake]{right:calc(var(--touch-edge) + 132px);}
+}
+@media(prefers-contrast:more){
+ #app.gull-sortie #condition-visuals:not([hidden]){background:#020a14da!important;}
+}
+#app #results[data-landing=th] #pilot-report h3{
+ font:700 14px/1.42 "LINE Seed Sans TH",sans-serif;letter-spacing:0;
+}
+#app #results[data-landing] #resmenu .en{display:none;}
+#app #results[data-landing] .rank .r.on,#app #results[data-landing] .medal.on{
+ opacity:1;animation:none;transform:none;transition:none;
+}
+#app #results[data-landing] #resmenu [data-act=health]{grid-column:1/-1;font-size:13px;line-height:1.45;color:#c5d5d9;}
+#app #results[data-landing=th] :is(.res-grid,.p-title,.res-total .lbl,.rank .meta,.medal){
+ font-family:"LINE Seed Sans TH",sans-serif;letter-spacing:.005em;line-height:1.43;
+}
+@media(orientation:landscape) and (max-height:520px) and (min-width:540px){
+ #app #results[data-landing] .panel{
+  grid-template-areas:"title total" "sub sub" "grade stats" "award stats" "actions actions" "report report";
+  gap:3px clamp(14px,3.4vw,38px);grid-template-columns:1.08fr 1fr;
+ }
+ #app #results[data-landing] .rank{align-self:end;min-height:49px;gap:11px;}
+ #app #results[data-landing] .rank .meta{font-size:13px;}
+ #app #results[data-landing] .rank .r{font-size:48px;}
+ #app #results[data-landing] .medal{font-size:13px;align-self:start;min-height:24px;}
+ #app #results[data-landing] .res-grid{font-size:13px;gap:3px 8px;margin:2px 0;}
+ #app #results[data-landing] .res-total .lbl{font-size:13px;}
+ #app #results[data-landing] #resmenu .mi{font-size:16px;min-height:44px;line-height:1.42;}
+ #app #results[data-landing] #resmenu .mi[data-act=health]{grid-column:1/-1;font-size:13px;min-height:42px;}
+ #app #results[data-landing] #resmenu{gap:3px 15px;margin-top:3px;}
+}
+
+/* Original mission board: one continuous horizon behind the roster,
+   briefing and start action. Never scroll the artwork off a small screen. */
+#app #mission-select .mission-choice{
+ display:grid;grid-template-columns:2ch minmax(0,1fr) 1.2em;
+ align-items:center;gap:clamp(7px,1.2vw,17px);padding-inline:4px 8px;
+ line-height:1.35;min-height:44px;text-align:left;text-shadow:0 1px 4px #03111f;
+}
+#app #mission-select .mission-choice span::before{content:none;}
+#app #mission-select .mission-choice small{
+ font:500 12px/1.2 var(--f-hud);font-variant-numeric:tabular-nums;color:#bbc8d2;
+}
+#app #mission-select .mission-choice[aria-pressed=true] small{
+ color:#f2c978;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;
+}
+#app #mission-select .mission-choice .mission-grade{
+ font-size:16px;font-variant-numeric:tabular-nums;color:#ffda8c;text-align:center;
+}
+#app #mission-select .mission-art-copy .mission-number{
+ display:block;margin-bottom:6px;color:#ffe1a0;text-shadow:0 1px 5px #000;
+ font:600 14px/1.5 var(--f-hud);font-variant-numeric:tabular-nums;white-space:pre;
+}
+#app #mission-select .mission-section-label{
+ margin:0 0 8px 4px;font:500 14px/1.5 var(--f-hud);color:#d0dae2;
+ white-space:pre;letter-spacing:0;
+}
+#app #mission-select .mission-practice:not([hidden]){
+ display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer;width:fit-content;
+}
+#app #mission-select .mission-practice input{margin:0;accent-color:#efc879;}
+#app #mission-select .mission-objective{color:white;text-wrap:pretty;}
+#app #mission-select .mission-art-copy{text-shadow:0 1px 4px #030b16,0 0 15px #030b16;}
+#app #mission-select .mission-art::after{background:
+ linear-gradient(90deg,#040d19f5,#050e1bc4 28%,#05111c43 60%,transparent),
+ linear-gradient(0deg,#040e1df5,#050f1e69 47%,transparent 78%);}
+@media(orientation:landscape) and (min-width:490px) and (min-height:280px) and (max-height:680px){
+ #app #mission-select{
+  --pad-l:max(3.8vw,env(safe-area-inset-left));
+  --pad-r:max(3.8vw,env(safe-area-inset-right));
+  --top:max(5px,env(safe-area-inset-top));
+  --bot:max(7px,env(safe-area-inset-bottom));
+  overflow:hidden;padding:0;width:100vw;height:100dvh;
+ }
+ #app #mission-select header{
+  position:absolute;left:var(--pad-l);right:var(--pad-r);top:var(--top);
+  align-items:center;background:none;backdrop-filter:none;margin:0;padding:0;
+  border:none;z-index:3;min-height:44px;
+ }
+ #app #mission-select header h2{font-size:clamp(20px,6.1vh,31px);line-height:1.24;margin:0;}
+ #app #mission-select .mission-close{width:44px;height:44px;background:none;text-shadow:0 1px 4px #08101c;}
+ #app #mission-select .mission-browser{display:block;min-height:0;height:100%;width:100%;}
+ #app #mission-select .mission-art{position:absolute;inset:0;min-height:0;max-height:none;}
+ #app #mission-select .mission-art>img{height:100%;width:100%;object-position:63% center;}
+ #app #mission-select .mission-roster{
+  position:absolute;left:var(--pad-l);right:auto;top:calc(var(--top) + clamp(46px,15vh,90px));
+  bottom:var(--bot);width:calc(40vw - var(--pad-l));min-width:0;max-height:none;
+  padding:0 5px 0 0;z-index:2;overflow:auto;scroll-padding:0;
+ }
+ #app #mission-select .mission-section-label{font-size:clamp(12px,3.45vh,15px);margin:0 0 3px 4px;}
+ #app #mission-select .mission-choice{
+  margin:0;gap:clamp(5px,.9vw,12px);padding:0 3px 0 4px;
+  min-height:44px;height:clamp(44px,13.5vh,65px);box-sizing:border-box;
+ }
+ #app #mission-select .mission-choice span{font-size:clamp(12px,2.43vw,20px);letter-spacing:0;line-height:1.3;}
+ #app #mission-select .mission-choice:focus-visible{outline-offset:-2px;}
+ #app #mission-select .mission-art-copy{
+  position:absolute;inset:auto var(--pad-r) calc(var(--bot) + 1.4vh) 45%;
+  max-height:calc(100dvh - 52px - var(--top) - var(--bot));
+  overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  margin:0;padding:3px 4px 3px 2px;box-sizing:border-box;
+ }
+ #app #mission-select .mission-art-copy .mission-number{font-size:clamp(12px,3.4vh,16px);margin:0 0 2px;}
+ #app #mission-select .mission-art-copy h3{font-size:clamp(20px,6.2vh,41px);line-height:1.23;margin:0;}
+ #app #mission-select .mission-objective{
+  font-size:clamp(13px,3.82vh,17px);line-height:1.48;margin:5px 0 0;
+ }
+ #app #mission-select .mission-metadata{font-size:clamp(12px,3.35vh,14px);line-height:1.42;color:#dce4ea;margin:5px 0 0;}
+ #app #mission-select .mission-practice{margin:1px 0 0;font-size:clamp(13px,3.7vh,16px);line-height:1.35;}
+ #app #mission-select .mission-launch{
+  width:auto;min-width:min(190px,100%);max-width:100%;min-height:44px;
+  display:block;padding:6px 8px 6px 0;text-align:left;margin-top:2px;
+  font-size:clamp(15px,4.4vh,19px);line-height:1.45;
+ }
+ #app #mission-select .mission-launch:focus-visible{outline-offset:-2px;}
+}
+/* Keep the three familiar actions in place. Pair an optional forward
+   link and the existing reference page instead of adding a third row. */
+#app #results #resmenu .mi[data-act=missions][hidden]{display:none!important;}
+#app #results #resmenu .mi[data-act=missions]:not([hidden]){
+ color:#f6d18a;font-size:clamp(13px,1.7vw,16px);letter-spacing:.025em;
+ line-height:1.4;white-space:normal;min-width:0;min-height:44px;
+}
+#app #results #resmenu .mi[data-act=missions]:not([hidden]) + .mi[data-act=health]{
+ grid-column:auto;white-space:normal;line-height:1.38;font-size:13px;min-width:0;min-height:44px;
+}
+#app #results[data-landing] #resmenu .mi[data-act=missions]:not([hidden]){
+ font-size:clamp(13px,1.6vw,16px);text-align:left;
+}
+#app #results[data-landing] #resmenu .mi[data-act=missions]:not([hidden]) + .mi[data-act=health]{
+ grid-column:auto;min-height:44px;
+}
+/* Four tactile, non-timed control receipts. The aircraft and the entire
+   lower radio strip stay unobscured. Only the two actions take input. */
+.check-steps{display:none;}
+body #app #training-caption[data-check]{
+ position:absolute;bottom:auto;top:calc(max(0px,env(safe-area-inset-top)) + clamp(48px,14vh,110px));
+ width:min(620px,calc(100vw - 162px));margin:0;padding:0;
+ text-align:center;pointer-events:none;text-shadow:0 1px 3px #030914,0 0 5px #030914;
+}
+body #app #training-caption[data-check] #training-copy{
+ font:600 clamp(14px,3.9vh,21px)/1.45 var(--f-jp);margin:0;color:#fffaf0;
+ text-shadow:0 1px 4px #000,0 0 6px #000;-webkit-text-stroke:2.7px #06111ddd;paint-order:stroke fill;
+}
+#app #training-caption[data-check] .check-steps{
+ display:flex;align-items:center;justify-content:center;gap:6px;margin-top:2px;
+}
+#app #training-caption[data-check] .check-steps i{
+ position:relative;display:inline-block;width:clamp(34px,7vw,50px);
+ font:800 clamp(18px,4.5vh,23px)/1.16 system-ui,sans-serif;color:#daebf4;
+ -webkit-text-stroke:2.6px #031426e6;paint-order:stroke fill;text-shadow:0 1px 3px #031426;
+ border-bottom:2px solid #edeff49c;box-shadow:0 1px 0 #04091766;
+}
+#app #training-caption[data-check] .check-steps .current{color:#ffda88;border-color:#ffda88;}
+#app #training-caption[data-check] .check-steps .done{color:#c7fbda;border-color:#bff6d5;}
+#app #training-caption[data-check] .check-steps .done::after{
+ content:'✓';position:absolute;right:1px;top:-1px;font-size:12px;
+ -webkit-text-stroke:2px #021015;paint-order:stroke fill;
+}
+body #app #training-caption[data-check] :is(#training-next,#training-skip):not([hidden]){
+ display:inline-block;min-height:44px;min-width:44px;padding:4px 10px;
+ margin:2px 2px 0;font:600 clamp(13px,3.5vh,16px)/1.35 var(--f-hud);
+ color:#f5f6f2;background:transparent;border:0;
+ text-shadow:0 1px 4px #040a12,0 0 5px #040a12;
+ -webkit-text-stroke:2.5px #051321c9;paint-order:stroke fill;
+}
+body #app #training-caption[data-check=ready] #training-skip:not([hidden]){color:#ffde96;font-weight:700;}
+body #app #training-caption[data-check=ready] #training-next:not([hidden]){color:#dbe4e9;font-weight:500;}
+body #app #training-caption[data-check] :is(#training-next,#training-skip):is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px;}
+@media(max-height:360px){
+ body #app #training-caption[data-check]{top:calc(43px + env(safe-area-inset-top));}
+ body #app #training-caption[data-check] :is(#training-next,#training-skip):not([hidden]){padding-inline:6px;}
+}
+
+/* Compact settings. A fixed title + horizontal tabs + Back + disclosure
+   used to consume the whole panel, leaving a 0 px options scroller.
+   Keep the same controls, labels and order; reserve the right side for
+   one independently scrollable page and maintain the full privacy row. */
+@media(orientation:landscape) and (min-width:480px) and (max-height:610px){
+ #app #settings .panel{
+  --room-y:max(5px,env(safe-area-inset-top),env(safe-area-inset-bottom));
+  --room-x:max(11px,env(safe-area-inset-left),env(safe-area-inset-right));
+  width:min(932px,calc(100vw - 2 * var(--room-x)));
+  height:min(520px,calc(100dvh - 2 * var(--room-y)));
+  max-height:calc(100dvh - 2 * var(--room-y));min-height:0;box-sizing:border-box;
+  display:grid;grid-template-columns:clamp(102px,22vw,178px) minmax(0,1fr);
+  grid-template-rows:auto minmax(132px,1fr) 44px auto;
+  grid-template-areas:'title page' 'pages page' 'back page' 'privacy privacy';
+  column-gap:clamp(12px,3vw,24px);row-gap:2px;
+  padding:clamp(6px,2vh,12px) 10px!important;overflow-y:auto;
+ }
+ #app #settings .p-title{
+  grid-area:title;line-height:1.35;margin:0;padding:0 0 4px;
+  font-size:clamp(20px,5.5vh,27px);letter-spacing:0;
+ }
+ #app #settings .settings-tabs{
+  grid-area:pages;align-self:start;flex-direction:column;gap:0;margin:0;padding:0;
+ }
+ #app #settings .settings-tabs .mi,#app #settings .settings-back{
+  width:100%;min-width:0;min-height:44px;margin:0;padding:5px 4px;
+  justify-content:flex-start;font-size:15px;line-height:1.42;
+ }
+ #app #settings .settings-tabs .mi[aria-selected=true]{
+  background:linear-gradient(90deg,#f2c9781e,transparent)!important;
+  box-shadow:inset 2px 0 #f2c978;padding-left:10px;
+ }
+ #app #settings .settings-body{
+  grid-area:page;min-width:0;min-height:0;overflow:auto;padding:0 7px 0 3px;
+  scrollbar-width:thin;scrollbar-gutter:stable;scroll-padding:4px;
+ }
+ #app #settings .settings-content{width:100%;height:auto;margin:0;overflow:visible;gap:2px;}
+ #app #settings .settings-content>.mi{
+  min-height:44px;font-size:14px;line-height:1.4;
+  gap:10px;padding:7px 3px;white-space:normal;
+ }
+ #app #settings .settings-content .val{font-size:12px;flex:none;letter-spacing:.01em;}
+ #app #settings .settings-description{font-size:13px;line-height:1.5;margin:0 0 8px;}
+ #app #settings .quality-presets{gap:3px;}
+ #app #settings .quality-presets .mi{min-width:0;min-height:60px;gap:1px;padding:5px 1px;}
+ #app #settings .quality-presets span{font-size:13px;letter-spacing:0;}
+ #app #settings .quality-presets small{font-size:12px;white-space:normal;}
+ #app #settings .quality-apply{min-height:44px;margin:1px 0 3px;}
+ #app #settings #apply-quality{min-height:44px;padding:5px;font-size:13px;}
+ #app #settings .settings-back{grid-area:back;align-self:center;justify-content:space-between;gap:4px;}
+ #app #settings .settings-back .en{display:none;}
+ #app #settings .skyfront-privacy{
+  grid-area:privacy;align-self:end;margin:0;min-height:44px;
+  width:fit-content;font-size:12px;line-height:1.45;
+ }
+ #app #settings .mi:focus-visible{outline-offset:-2px;}
+}
+@media(max-height:480px) and (max-width:479px){
+ #app #settings .panel{overflow:auto;padding:10px 14px!important;}
+ #app #settings .settings-body{flex:none;min-height:164px;overflow:visible;}
+}
+
+/* Place the optional control check below the camera switch instead of
+   across it. No extra HUD surface; keep the center of the flight open. */
+@media(orientation:landscape) and (max-height:426px){
+ body.touch #app #training-caption[data-check]{top:calc(57px + env(safe-area-inset-top));}
+ body.touch #app #training-caption[data-check]~#touch #touch-camera{background:transparent!important;}
+}
+body.touch #app #settings .settings-content>.only-touch[data-act=gyro]{
+ display:flex;justify-content:space-between;align-items:center;gap:8px;
+}
+body.touch #app #settings #s-gyro{
+ max-width:48%;white-space:normal;text-align:end;line-height:1.4;
+}
+/* Keep the existing pause actions in DOM and spatial navigation order.
+   At 568x320 a one-column list had Main menu almost a page offscreen. */
+@media(orientation:landscape) and (min-width:480px) and (max-height:505px){
+ #app #pause .panel{
+  width:min(640px,calc(100vw - 2 * max(16px,env(safe-area-inset-left),env(safe-area-inset-right))));
+  box-sizing:border-box;overflow:auto;max-height:calc(100dvh - 2 * max(5px,env(safe-area-inset-top),env(safe-area-inset-bottom)));
+  padding:7px 14px!important;
+ }
+ #app #pause .p-title{font-size:22px;line-height:1.4;letter-spacing:0;padding:0;margin:0 0 6px;}
+ #app #pause .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 12px;}
+ #app #pause .menu .mi:not([hidden]){
+  min-width:0;min-height:44px;line-height:1.35;font-size:15px;white-space:normal;
+  padding:6px 10px;letter-spacing:0;gap:6px;overflow-wrap:anywhere;
+ }
+ #app #pause .menu .mi[data-act=health]{font-size:13px;}
+ #app #pause .menu [data-act=flight-throttle]:not([hidden]){
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,42%);
+ }
+ #app #pause .menu [data-act=flight-throttle] input{min-width:0;width:100%;}
+ #app #pause .ecosystem-return{margin-top:2px;min-height:44px;}
+}
+/* Compact Free Flight: read one local surface line below the legacy ALT,
+   without adding another panel or taking space from the touch controls. */
+body.touch #app.free-vista #air-data .air-clearance{
+ font-size:11px;line-height:1.5;letter-spacing:0;white-space:nowrap;
+ justify-content:flex-end;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #04131e,0 0 3px #04131e;
+}
+
+/* Final Sortie: one speaker per cut. The illustration itself moves on
+   the dialogue clock; inactive cast members never linger over a new sky. */
+#app #opening #opening-art{transform-origin:36% 39%;pointer-events:none;}
+#app #opening:is([data-scene=pilot],[data-scene=exposure]) #opening-art{transform-origin:73% 43%;}
+#app #opening[data-scene=clearance] #opening-art{transform-origin:21% 46%;}
+#app #opening #opening-pilot,#app #opening #opening-hq{
+ --frame:min(45vw,61dvh,570px);
+ position:absolute;top:18%;bottom:auto;right:max(9%,env(safe-area-inset-right));left:auto;
+ width:var(--frame);height:var(--frame);max-height:none;
+ opacity:1;transform:none;transition:none;animation:none;pointer-events:none;overflow:visible;
+}
+#app #opening #opening-pilot{
+ --frame:min(49vw,68dvh,600px);
+ top:14%;right:auto;left:max(10%,env(safe-area-inset-left));
+}
+#app #opening :is(#opening-pilot,#opening-hq)[hidden],#app #opening #opening-hq::after,
+#app #opening #opening-aerosol{display:none!important;}
+#app #opening :is(#opening-pilot,#opening-hq) svg{
+ width:100%;height:100%;mask-image:none;overflow:hidden;
+}
+#app #opening :is(#opening-pilot,#opening-hq)>svg{
+ filter:drop-shadow(1px 5px 12px #00112566);
+ mask-image:linear-gradient(#000 0 75%,#000b 88%,transparent);
+}
+#app #opening .film-shade{
+ pointer-events:none;
+ background:linear-gradient(180deg,#031122a8 0%,transparent 22%,transparent 49%,#0311207a 65%,#020c19e6 94%);
+}
+#app #opening #opening-captions{
+ left:max(6vw,env(safe-area-inset-left));right:max(6vw,env(safe-area-inset-right));
+ bottom:max(6dvh,calc(10px + env(safe-area-inset-bottom)));max-width:930px;margin:auto;
+ text-align:center;pointer-events:none;text-shadow:0 1px 3px #040e1d,0 1px 8px #040e1d;
+}
+#app #opening #opening-label{
+ display:block;font:600 clamp(12px,1.22vw,17px)/1.4 var(--f-hud);letter-spacing:.028em;color:#f8d790;
+}
+#app #opening #opening-line{
+ margin:.24em auto 0;font:500 clamp(16px,2.2vw,28px)/1.47 var(--f-jp);
+ color:#fffdf5;text-wrap:balance;overflow-wrap:anywhere;
+ text-shadow:0 1px 3px #05111e,0 1px 8px #05111edd;
+}
+#app #opening[data-scene=exposure] #opening-sub{
+ display:block;color:#c9d6df;font:400 clamp(12px,1.35vw,17px)/1.55 var(--f-jp);
+ text-wrap:balance;margin-top:3px;
+}
+#app #opening :is(#opening-skip,#opening-settings){
+ position:absolute;min-height:44px;min-width:72px;
+ top:calc(env(safe-area-inset-top) + clamp(2px,1.9vh,18px));
+ border:none;padding:0 8px;font:600 clamp(13px,1.14vw,16px)/1.45 var(--f-hud);color:#fffefa;
+ text-shadow:0 1px 3px #041328,0 0 6px #041328;background:none;cursor:pointer;
+}
+#app #opening #opening-settings{right:auto;left:max(2.7vw,env(safe-area-inset-left));}
+#app #opening #opening-skip{right:max(2.7vw,env(safe-area-inset-right));}
+#app #opening :is(#opening-skip,#opening-settings):is(:focus-visible,:hover){text-decoration:underline;text-underline-offset:4px;}
+#app #opening[data-staged] :is(#opening-captions,#opening-settings,#opening-skip){visibility:hidden;}
+#app #opening #opening-time{height:2px;background:#f2c978bd;}
+@media(max-height:430px){
+ #app #opening #opening-hq{--frame:min(40vw,50dvh);top:17%;}
+ #app #opening #opening-pilot{--frame:min(42vw,57dvh);top:13%;}
+ #app #opening #opening-captions{bottom:max(4dvh,calc(5px + env(safe-area-inset-bottom)));}
+ #app #opening #opening-line{font-size:clamp(15px,4.6dvh,18px);line-height:1.38;}
+}
+@media(max-height:340px) and (max-width:550px){
+ #app #opening #opening-captions{left:max(3.5vw,env(safe-area-inset-left));right:max(3.5vw,env(safe-area-inset-right));}
+ #app #opening[data-scene=exposure] #opening-sub{font-size:11px;}
+}
+@media(prefers-reduced-motion:reduce){
+ #app #opening #opening-art{transform:none!important;}
+}
+@media(prefers-contrast:more){
+ #app #opening .film-shade{background:linear-gradient(#020c19d9,transparent 27%,transparent 44%,#020c19dd 67%,#020c19);}
+}
+
+/* The first contact with the stick is the lesson. Keep the horizon,
+   wing and thumb areas free; don't sandwich them between black bars. */
+#app.field-lesson :is(.hud-tl,.hud-tr){visibility:hidden;}
+body #app.field-lesson #training-caption:not([hidden]){
+ position:absolute;z-index:6;left:0;right:0;top:env(safe-area-inset-top);bottom:auto;transform:none;
+ width:100%;max-width:none;margin:0;padding:clamp(18px,4vh,50px) 0 0;pointer-events:none;
+}
+body #app.field-lesson #training-caption:not([hidden]) #training-copy{
+ max-width:min(610px,calc(100% - 308px));margin:0 auto;
+ font:600 clamp(14px,4vh,20px)/1.38 var(--f-hud);color:#faf9f4;
+ text-shadow:0 1px 4px #03111c,0 0 4px #03111c;paint-order:stroke fill;-webkit-text-stroke:2.5px #07131fc7;
+}
+body #app.field-lesson #training-caption:not([hidden]) :is(#training-next,#training-skip):not([hidden]){
+ min-width:44px;min-height:44px;background:transparent;border:0;border-radius:0;padding:2px 9px;
+ margin:0;pointer-events:auto;color:#fffdf3;font:600 clamp(13px,3.7vh,16px)/1.4 var(--f-hud);
+ text-shadow:0 1px 4px #03111c,0 0 4px #03111c;-webkit-text-stroke:2px #061522b8;paint-order:stroke fill;
+}
+body #app.field-lesson #training-caption:not([hidden]) #training-next:not([hidden]){display:inline-block;color:#ffdc91;}
+body #app.field-lesson #training-caption:not([hidden]) #training-skip:not([hidden]){
+ display:block;position:absolute;left:max(2vw,env(safe-area-inset-left));right:auto;top:7px;
+}
+@media(max-width:830px){
+ body #app.field-lesson #training-caption:not([hidden]){padding-top:57px;}
+ body #app.field-lesson #training-caption:not([hidden]) #training-copy{max-width:calc(100% - 120px);}
+}
+@media(max-height:340px){
+ body #app.field-lesson #training-caption:not([hidden]){padding-top:51px;}
+}
+
+@media(max-width:680px) and (max-height:380px){
+ /* Match the rescue lesson's thumb arc; the brake is no longer on the tail. */
+ body.touch #app.field-flight #touch [data-code=TouchBoost]{right:calc(var(--touch-edge) + 132px);bottom:calc(var(--touch-floor) + 130px);}
+ body.touch #app.field-flight #touch [data-code=TouchBrake]{right:calc(var(--touch-edge) + 132px);}
+}
+
+
+
+
+
+/* The old compass and aircraft stay in view while the compact radio
+   speaks. One thin cue carries action and distance; no panel at centre. */
+#app #rescue-stripe:not([hidden]){
+ position:fixed;z-index:6;pointer-events:none;left:50%;top:max(55px,calc(env(safe-area-inset-top) + 44px));
+ transform:translateX(-50%);width:max-content;max-width:calc(100vw - 122px - env(safe-area-inset-left) - env(safe-area-inset-right));
+ display:flex;align-items:baseline;justify-content:center;gap:6px;white-space:nowrap;
+ font:700 clamp(12px,1.8vw,15px)/1.35 "LINE Seed Sans TH",sans-serif;color:#fff4df;
+ text-shadow:0 1px 2px #06111e,0 0 4px #06111e;paint-order:stroke fill;-webkit-text-stroke:1.6px #06111ed9;
+}
+#rescue-stripe .rescue-crew:not([hidden]){flex:none;color:#ffe299;font-size:.89em;font-variant-numeric:tabular-nums;}
+#rescue-stripe .rescue-crew::before{content:"·";margin-inline-end:6px;color:#e3c58d;}
+#rescue-stripe .rescue-value{flex:none;color:#dceaf2;font-size:.89em;letter-spacing:.02em;font-variant-numeric:tabular-nums;}
+#rescue-stripe .rescue-value::before{content:"·";margin-inline-end:6px;color:#e3c58d;}
+#rescue-stripe[data-side=left]::before,#rescue-stripe[data-side=right]::after{color:#ffd685;flex:none;font-size:1.1em;line-height:.9;}
+#rescue-stripe[data-side=left]::before{content:"‹";}
+#rescue-stripe[data-side=right]::after{content:"›";}
+#rescue-stripe[data-phase=harbor]{color:#ffe299;}
+#app:is(.menu-overlay,.in-story,.river-arrival) #rescue-stripe{visibility:hidden;}
+@media(max-width:964px){
+ #app #rescue-stripe:not([hidden]){top:max(70px,calc(env(safe-area-inset-top) + 49px));}
+}
+body.touch #app #rescue-stripe:not([hidden]){top:calc(max(10px,env(safe-area-inset-top)) + 87px);}
+@media(max-height:375px){
+ body.touch #app #rescue-stripe:not([hidden]){top:calc(max(6px,env(safe-area-inset-top)) + 82px);}
+}
+
 /* Inject after the original cinematic rules. Each visible scene owns an opaque
    viewport. The sharp foreground preserves the complete composition; matching
    current-scene cover imagery fills projector/ultrawide/portrait margins. */
@@ -3338,6 +4179,7 @@ body.touch #radio{left:max(110px,24%);right:max(170px,26%);bottom:150px;top:auto
           <h3 class="k-head">ระบบสัมผัส</h3>
           <dl class="keys k-compact">
             <div><dt>ลากด้านซ้ายของจอ</dt><dd><b>บิน</b></dd></div>
+            <div><dt>FREE CAM</dt><dd>แตะปุ่มกล้องจนขึ้น FREE CAM ลากบนท้องฟ้าเพื่อหมุน ใช้สองนิ้วถ่างหรือหุบเพื่อซูม</dd></div>
             <div><dt>AUTO</dt><dd>บินอัตโนมัติ / รับช่วงบังคับ · ได้คะแนนตามปกติ</dd></div>
             <div><dt>TARGET / PAUSE</dt><dd>เลือกเป้าหมาย · เปลี่ยนกล้อง ช่วยตั้งปีก และเครื่องมือการบินอยู่ในเมนูพักเกม</dd></div>
             <div><dt>Gyro</dt><dd>เปิดในตั้งค่า แล้วถือเครื่องในท่าสบายขณะกลับเข้าบิน ใช้ joystick รับช่วงได้</dd></div>
@@ -3515,6 +4357,6 @@ body.touch #radio{left:max(110px,24%);right:max(170px,26%);bottom:150px;top:auto
  window.addEventListener('unhandledrejection',()=>fail('unhandled-rejection','เกมทำงานต่อไม่ได้ ลองเปิดใหม่ หากมีจุดตรวจที่บันทึกไว้ ให้เลือกเล่นต่อจากหน้าแรก'));
 })();
 </script>
-<script id="skyfront-game" src="/relight-hub/games/skyfront/assets/game-be556a9bc0397e7c38df.js" defer onerror="SkyfrontRecovery.fail('bundle-load','โหลดไฟล์เกมไม่สำเร็จ ตรวจการเชื่อมต่อแล้วลองใหม่')"></script>
+<script id="skyfront-game" src="/relight-hub/games/skyfront/assets/game-cb6ef82fe6bc0f79f798.js" defer onerror="SkyfrontRecovery.fail('bundle-load','โหลดไฟล์เกมไม่สำเร็จ ตรวจการเชื่อมต่อแล้วลองใหม่')"></script>
 </body>
 </html>
